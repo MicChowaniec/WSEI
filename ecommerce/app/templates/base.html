@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>E-Commerce</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<nav>
+    <!-- ZAWSZE -->
+    <a href="/">Products</a>
+
+    {% if user %}
+        | <a href="/cart">Cart</a>
+        | Zalogowany jako {{ user.email }}
+        | <a href="/logout">Logout</a>
+
+        {% if user.role == "admin" %}
+            | <a href="/admin">Admin</a>
+        {% endif %}
+    {% else %}
+        | <a href="/login">Login</a>
+        | <a href="/register">Register</a>
+    {% endif %}
+</nav>
+
+<hr>
+
+{% block content %}{% endblock %}
+
+</body>
+</html>

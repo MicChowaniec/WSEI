@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2>Produkty</h2>
+
+{% if not user %}
+<p><strong>Zaloguj się, aby kupować</strong></p>
+{% endif %}
+
+<ul>
+{% for product in products %}
+<li>
+    {{ product.name }} – {{ product.price }} zł
+
+    {% if user %}
+        <button onclick="addToCart({{ product.id }})">Kup</button>
+    {% else %}
+        <a href="/login">Kup</a>
+    {% endif %}
+</li>
+{% endfor %}
+</ul>
+
+<script>
+function addToCart(productId) {
+    fetch(`/cart/add/${productId}`, { method: "POST" })
+        .then(res => {
+            if (res.redirected) {
+                window.location.href = "/login";
+            } else {
+                alert("Dodano do koszyka");
+            }
+        });
+}
+</script>
+
+{% endblock %}

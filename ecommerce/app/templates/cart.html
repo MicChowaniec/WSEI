@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2>Koszyk</h2>
+
+<ul>
+{% for item in items %}
+<li>{{ item.name }} – {{ item.price }} zł</li>
+{% endfor %}
+</ul>
+
+{% if not items %}
+<p>Koszyk jest pusty</p>
+{% endif %}
+
+{% endblock %}
